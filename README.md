@@ -1,11 +1,15 @@
 # Publix PassPort API
-API to interact with publix passport. Still under development, features are still being added.
+API to interact with Publix Passport, A Publix Portal for Associates. 
 
 # WARNING
 Publix requires mutlifactor authentification on login. Currently the API will prompt you for the factors sent to you via SMS in the terminal.
 
 I recomend editing the __init__() function in 'publix.py' file to fit your needs.
 
+
+
+# Requirements
+Selenium - Latest
 
 # Installation
 

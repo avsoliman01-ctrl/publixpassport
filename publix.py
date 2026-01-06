@@ -3,9 +3,25 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 
 import time
+import sys
 
 class User :
+    
+    def waitUntilVis(self, contentType, value) :
+        runningCount = 0 
 
+        while True :
+            if runningCount == 10 :
+                print("Exiting due to poor network connection, page not loading in time.") 
+                sys.exit() 
+
+            if len(self.driver.find_elements(contentType, value)) > 0 :
+                return True 
+             
+            time.sleep(0.5) # wait half a second            
+            runningCount =+ 1
+
+    
     def __init__(self, username, password) :
         self.username = username 
         self.password = password
@@ -21,54 +37,40 @@ class User :
         driver.get("https://www.publix.org") 
         
         print('logging in')
-
-        def waitUntilVis(contentType, value) :
-            while True :
-
-                if len(driver.find_elements(contentType, value)) > 0 :
-                    break
-
-        # go to login page
-        waitUntilVis(By.XPATH, "/html/body/main/div[4]/div/div/form/button")
+       
+        self.waitUntilVis(By.XPATH, "/html/body/main/div[4]/div/div/form/button")
         driver.find_element(By.XPATH, "/html/body/main/div[4]/div/div/form/button").click()
 
         #login
-        waitUntilVis(By.ID, "i0116") 
+        self.waitUntilVis(By.ID, "i0116") 
         driver.find_element(By.ID, "i0116").send_keys(username)
         driver.find_element(By.ID, "idSIButton9").click() 
         
         print("username")
         
         time.sleep(2)
-        waitUntilVis(By.ID, "i0118")
+        self.waitUntilVis(By.ID, "i0118")
         driver.find_element(By.ID, "i0118").send_keys(password)
         
-        waitUntilVis(By.ID, "idSIButton9")
+        self.waitUntilVis(By.ID, "idSIButton9")
         driver.find_element(By.ID, 'idSIButton9').click()
         
         print("password")
 
-        waitUntilVis(By.XPATH, "/html/body/div/form[1]/div/div/div[2]/div[1]/div/div/div/div/div/div[2]/div[2]/div/div[2]/div/div[2]/div/div[1]/div")
+        self.waitUntilVis(By.XPATH, "/html/body/div/form[1]/div/div/div[2]/div[1]/div/div/div/div/div/div[2]/div[2]/div/div[2]/div/div[2]/div/div[1]/div")
         
         driver.find_element(By.XPATH, "/html/body/div/form[1]/div/div/div[2]/div[1]/div/div/div/div/div/div[2]/div[2]/div/div[2]/div/div[2]/div/div[1]/div").click()
 
         # 2FA 
         authcode = input("Enter Code Recieved by SMS: ")
         
-        waitUntilVis(By.ID,  "idTxtBx_SAOTCC_OTC")
+        self.waitUntilVis(By.ID,  "idTxtBx_SAOTCC_OTC")
         driver.find_element(By.ID, "idTxtBx_SAOTCC_OTC").send_keys(authcode)  
         driver.find_element(By.ID, "idSubmit_SAOTCC_Continue").click()
        
         self.driver = driver
         
         self.waitUntilVis(By.ID, "nav")
-
-
-    def waitUntilVis(self, contentType, value) :
-        while True :
-
-            if len(self.driver.find_elements(contentType, value)) > 0 :
-                break
 
     def close(self) :
         self.driver.close() 
@@ -104,7 +106,6 @@ class User :
             while pointer < len(week) - 1 :
                 returnDic[week[pointer - 1] + " " + week[pointer]] = week[pointer + 1]
                 pointer += 3
-
 
             if len(self.driver.find_elements(By.XPATH, "/html/body/main/div[3]/div[1]/div/div[1]/div[3]/a/i")) < 1 :
                 break
